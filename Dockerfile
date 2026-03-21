@@ -21,6 +21,8 @@ RUN php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 RUN composer install
 
 RUN touch database/database.sqlite
+RUN php artisan migrate --force
+
 RUN chmod -R 775 storage bootstrap/cache
 
 EXPOSE 10000
