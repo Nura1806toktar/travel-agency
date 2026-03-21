@@ -20,6 +20,9 @@ RUN php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 
 RUN composer install
 
+RUN touch database/database.sqlite
+RUN chmod -R 775 storage bootstrap/cache
+
 EXPOSE 10000
 
 CMD php artisan serve --host=0.0.0.0 --port=10000
